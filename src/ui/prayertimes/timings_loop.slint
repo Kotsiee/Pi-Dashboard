@@ -1,0 +1,78 @@
+import { Theme, Font, Layout } from "../shared/themes.slint";
+
+export component timings_loop inherits Rectangle {
+    in property <[{ time: string, name: string, icon: image, color: color }]> prayers;
+    in property <[[{ time: string, name: string }]]> extra_times;
+    in property <Theme> theme;
+    
+    VerticalLayout {
+        spacing: Layout.text_spacing;
+
+        for prayer in prayers : HorizontalLayout {
+            Text {
+                width: 30%;
+                text: prayer.name;
+                color: white;
+                font-size: Font.large;
+                vertical-alignment: center;
+            }
+
+            Rectangle{
+                width: 40%;
+                Image {
+                    horizontal-stretch: 1;
+                    source: prayer.icon;
+                    width: Font.title;
+                    height: Font.title;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                    // colorize: prayer.color;
+                }
+            }
+
+            Text {
+                width: 30%;
+                text: prayer.time;
+                color: theme.text_color;
+                font-size: Font.large;
+                font-weight: 600;
+                horizontal-alignment: right;
+                vertical-alignment: center;
+            }
+        }
+
+        Rectangle {
+            height: 1px;
+            width: 100%;
+            background: theme.text_color;
+            opacity: 0.2;
+        }
+
+        HorizontalLayout{
+            spacing: 30px;
+
+            for col in extra_times : VerticalLayout {
+                width: 45%;
+
+                for cell in col : HorizontalLayout {
+                    Text {
+                        text: cell.name;
+                        color: theme.text_color;
+                        font-size: Font.small;
+                        horizontal-alignment: left;
+                        vertical-alignment: center;
+                    }
+
+                    Text {
+                        text: cell.time;
+                        color: theme.text_color;
+                        font-size: Font.small;
+                        horizontal-alignment: right;
+                        vertical-alignment: center;
+                        font-weight: 600;
+                    }
+                }
+            }
+        }
+    }
+}

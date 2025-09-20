@@ -1,0 +1,68 @@
+// src/ui/main.slint
+import { PrayerTimes } from "prayertimes/prayer_times.slint";
+import { Taskbar } from "taskbar/taskbar.slint";
+import { Theme, Themes, Layout } from "shared/themes.slint";
+import { vals_prayer_times } from "models/prayer_times.slint";
+
+export component MainWindow inherits Window {
+    in property <string> current_time;
+    in property <string> current_date;
+    in property <string> current_seconds;
+
+    in property <vals_prayer_times> prayer_time;
+    in property <Theme> current_theme: Themes.DarkTheme;
+
+    full-screen: true;
+    no-frame: true;
+    
+    Rectangle {
+        width: 100%; height: 100%;
+        background: @linear-gradient(180deg, #220022, #110011);
+        
+        Rectangle {
+            width: 80%; height: 80%;
+            x: parent.width * 0.2;  // shift horizontally
+            y: parent.height * 0.4; // shift vertically
+            background: @radial-gradient(circle, rgba(200, 0, 120, 0.4), transparent 70%);
+        }
+    }
+
+
+    VerticalLayout {
+        padding: 20px;
+        spacing: Layout.spacing;
+
+        Taskbar{
+            current_time: current_time;
+            current_seconds: current_seconds;
+            current_date: current_date;
+        }
+
+        HorizontalLayout  {
+            spacing: Layout.spacing;
+    
+            Rectangle {
+                    background: current_theme.primary_color;
+                    border-width: 1px;
+                    border-color: #333333;
+                    border-radius: 1rem;
+                }
+
+            
+            VerticalLayout {
+                width: 20%;
+                spacing: Layout.spacing;
+                
+                PrayerTimes{ 
+                    prayer_time: prayer_time;
+                    theme: current_theme; }
+                Rectangle {
+                    background: current_theme.primary_color;
+                    border-width: 1px;
+                    border-color: #333333;
+                    border-radius: 1rem;
+                }
+            }
+        }
+    }
+}

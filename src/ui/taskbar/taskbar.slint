@@ -1,0 +1,20 @@
+import { WeatherWidget } from "weather.slint";
+import { DateTimeWidget } from "datetime.slint";
+
+export component Taskbar inherits Rectangle {
+    in property <string> current_time;
+    in property <string> current_seconds;
+    in property <string> current_date;
+
+    HorizontalLayout {
+        WeatherWidget {}
+        Rectangle {
+            horizontal-stretch: 1;
+        }
+        DateTimeWidget {
+            current_time: current_time;
+            current_seconds: current_seconds;
+            current_date: current_date;
+        }
+    }
+}

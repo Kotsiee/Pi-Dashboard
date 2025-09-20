@@ -1,0 +1,27 @@
+export struct vals_prayer_times {
+    Fajr: string,
+    Dhuhr: string,
+    Asr: string,
+    Maghrib: string,
+    Isha: string,
+    Sunrise: string,
+    Sunset: string,
+    Imsak: string,
+    Midnight: string,
+    Firstthird: string,
+    Lastthird: string,
+}
+
+export global global_prayer_times {
+    in-out property <string> Fajr;
+    in-out property <string> Sunrise;
+    in-out property <string> Dhuhr;
+    in-out property <string> Asr;
+    in-out property <string> Sunset;
+    in-out property <string> Maghrib;
+    in-out property <string> Isha;
+    in-out property <string> Imsak;
+    in-out property <string> Midnight;
+    in-out property <string> Firstthird;
+    in-out property <string> Lastthird;
+}

@@ -1,0 +1,47 @@
+// Theme.slint
+export struct Theme {
+    primary_color: color,
+    accent_color: brush,
+    background_color: brush,
+    text_color: brush,
+    border_color: brush,
+}
+
+export global Themes{
+    in-out property <Theme> DarkTheme: {
+        primary_color: rgba(17, 17, 17, 0.7),
+        accent_color: #16a34a,
+        background_color: @radial-gradient(circle, #1B042A 100%, #420836 0%),
+        text_color: #ffffff,
+        border_color: #333333,
+    };
+
+    in-out property <Theme> LightTheme: {
+        primary_color: #111111,
+        accent_color: #16a34a,
+        background_color: #222222,
+        text_color: #ffffff,
+        border_color: #333333,
+    };
+}
+
+export global Font{
+    in-out property <string> family: "Inter";
+    in-out property <length> base: 16px;
+
+    in-out property <length> x_small: base * 0.6;
+    in-out property <length> small: base * 0.8;
+    in-out property <length> normal: base;
+    in-out property <length> large: base * 1.5;
+    in-out property <length> x_large: base * 2.0;
+    in-out property <length> title: base * 2.25;
+}
+
+export global Layout {
+    in-out property <length> border_radius: Font.base * 1;
+    in-out property <length> padding: Font.base * 1.5;
+    in-out property <length> margin: Font.base * 1;
+    in-out property <length> spacing: Font.base * 1;
+    in-out property <length> text_spacing: Font.base * 0.5;
+    in-out property <length> border-width: 1px;
+}

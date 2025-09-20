@@ -1,0 +1,80 @@
+// src/ui/prayerTimes.slint
+import { Theme, Font, Layout } from "../shared/themes.slint";
+import { vals_prayer_times } from "../models/prayer_times.slint";
+import { timings_loop } from "timings_loop.slint";
+
+export component PrayerTimes inherits Rectangle {
+    in property <[{ time: string, name: string }]> prayers;
+    in property <vals_prayer_times> prayer_time;
+    in property <Theme> theme;
+
+    height: 60%;
+    background: theme.primary_color;
+    border-width: 1px;
+    border-color: theme.border_color;
+    border-radius: 1rem;
+    clip: true;
+
+    Image {
+        source: @image-url("../assets/images/islamic-pattern.png");
+        opacity: 0.06;
+        width: parent.width;
+        height: parent.height;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        image-fit: cover;
+    }
+
+    VerticalLayout {
+        padding: Layout.padding;
+
+        Rectangle {
+            height: Font.title + Font.normal + Layout.text_spacing + Layout.spacing;
+            Text {
+                x: 0;
+                y: 0;
+                text: "Prayer Times";
+                color: theme.text_color;
+                font-size: Font.title;
+                font-weight: 600;
+            }
+            Text {
+                x: 0;
+                y: Font.title + Layout.text_spacing;
+                text: "6th Shawaal 1447";
+                color: white;
+                font-size: Font.normal;
+            }
+        }
+
+        Rectangle {
+            height: 1px;
+            width: 100%;
+            background: theme.text_color;
+            opacity: 0.2;
+        }
+
+        timings_loop {
+            prayers: [
+                { time: prayer_time.Fajr, name: "Fajr", icon: @image-url("../assets/icons/weather/fajr.png"), color: #FFA732 },
+                { time: prayer_time.Dhuhr, name: "Zuhr", icon: @image-url("../assets/icons/weather/sun.png"), color: #EF4040 },
+                { time: prayer_time.Asr, name: "Asr", icon: @image-url("../assets/icons/weather/asr.png"), color: #C21292 },
+                { time: prayer_time.Maghrib, name: "Maghrib", icon: @image-url("../assets/icons/weather/maghrib.png"), color: #B15EFF },
+                { time: prayer_time.Isha, name: "Isha", icon: @image-url("../assets/icons/weather/ishaa.png"), color: #3D30A2 },
+            ];
+extra_times: [
+    [
+        { time: prayer_time.Sunrise,    name: "Sunrise" },
+        { time: prayer_time.Imsak,      name: "Imsak" },
+        { time: prayer_time.Firstthird, name: "First Third" }
+    ],
+    [
+        { time: prayer_time.Sunset,     name: "Sunset" },
+        { time: prayer_time.Midnight,   name: "Midnight" },
+        { time: prayer_time.Lastthird,  name: "Last Third" }
+    ],
+];
+            theme: theme;
+        }
+    }
+}

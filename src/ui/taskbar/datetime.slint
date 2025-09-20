@@ -1,0 +1,41 @@
+import { Theme, Font, Layout } from "../shared/themes.slint";
+
+export component DateTimeWidget inherits Rectangle {
+    in property <string> current_time;
+    in property <string> current_seconds;
+    in property <string> current_date;
+
+    HorizontalLayout {
+        padding: 0.5rem;
+        spacing: 1rem;
+
+        Text {
+            text: current_date;
+            color: white;
+            font-size: Font.normal;
+            horizontal-alignment: right;
+            vertical-alignment: center;
+        }
+
+        HorizontalLayout {
+            spacing: 0px;
+
+            Text {
+                text: current_time;
+                color: white;
+                font-size: Font.x_large;
+                font-weight: 100;
+            }
+
+            Text {
+                text: current_seconds;
+                color: white;
+                font-size: Font.normal;
+                font-weight: 600;
+                horizontal-alignment: left;
+                y: 0.15rem;
+                opacity: 0.8;
+            }
+        }
+    }
+}

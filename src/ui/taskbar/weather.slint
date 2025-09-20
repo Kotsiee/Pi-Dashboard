@@ -1,0 +1,29 @@
+import { Theme, Font, Layout } from "../shared/themes.slint";
+
+export component WeatherWidget inherits Rectangle {
+    HorizontalLayout {
+        padding: 0.5rem;
+        spacing: 1rem;
+
+        Image {
+            height: Font.title;
+            width: Font.title;
+            source: @image-url("../assets/icons/weather/sun.png");
+        }
+
+        VerticalLayout {
+            Text {
+                text: "25°C";
+                color: white;
+                font-size: Font.normal;
+            }
+
+            Text {
+                text: "Sunny";
+                color: white;
+                font-size: Font.normal;
+            }
+        }
+            
+    }
+}
